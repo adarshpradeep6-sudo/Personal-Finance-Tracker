@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Personal Finance Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+    <!-- TOP NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="brand">Personal Finance Dashboard</div>
+
+            <div class="menu-wrapper">
+                <button id="menu-toggle" class="nav-btn">☰ Menu ▾</button>
+                <div id="menu-dropdown" class="dropdown">
+                    <button class="dropdown-item" data-action="go-summary">Overview</button>
+                    <button class="dropdown-item" data-action="go-history">Transaction history</button>
+                    <button class="dropdown-item" data-action="go-analytics">Analytics & graph</button>
+                    <button class="dropdown-item" data-action="go-savings">Savings (planned feature)</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <div class="profile-wrapper">
+                <div class="profile-pic" id="profile-pic">N</div>
+                <button id="profile-toggle" class="nav-btn profile-name">Nandana Nair ▾</button>
+
+                <div id="profile-menu" class="dropdown dropdown-right">
+                    <div class="dropdown-header">
+                        <p class="label">Signed in as</p>
+                        <p id="profile-username" class="username">Nandana Nair</p>
+                    </div>
+
+                    <button class="dropdown-item" id="btn-user-details">User details</button>
+                    <button class="dropdown-item" id="btn-generate-info">Generate information</button>
+
+                    <!-- Add another user (demo dropdown form) -->
+                    <button class="dropdown-item" id="btn-add-user-toggle">Add another user ▾</button>
+                    <div id="add-user-container" class="add-user-container">
+                        <div class="form-row">
+                            <input type="text" id="new-user-name" placeholder="New user name">
+                        </div>
+                        <div class="form-row">
+                            <input type="email" id="new-user-email" placeholder="New user email">
+                        </div>
+                        <button type="button" class="dropdown-item small-btn" id="btn-save-new-user">
+                            Save user (local demo)
+                        </button>
+                    </div>
+
+                    <button class="dropdown-item danger" id="btn-logout">Logout (clear data)</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <h1>Personal Finance Dashboard</h1>
+        <p>Track your income, expenses and savings in one place.</p>
+    </header>
+
+    <!-- SUMMARY CARDS -->
+    <section id="summary-section" class="summary">
+        <div class="card income-card">
+            <h3>Total Income</h3>
+            <p id="total-income">₹0</p>
+        </div>
+        <div class="card expense-card">
+            <h3>Total Expense</h3>
+            <p id="total-expense">₹0</p>
+        </div>
+        <div class="card balance-card">
+            <h3>Balance</h3>
+            <p id="balance">₹0</p>
+        </div>
+    </section>
+
+    <!-- USER DETAILS & SAVINGS -->
+    <section id="profile-section" class="card form-card">
+        <h2>User details & savings</h2>
+        <form id="profile-form">
+            <div class="form-row">
+                <label for="profile-name-input">Username</label>
+                <input type="text" id="profile-name-input" required>
+            </div>
+            <div class="form-row">
+                <label for="profile-email-input">Email</label>
+                <input type="email" id="profile-email-input" placeholder="optional">
+            </div>
+            <div class="form-row">
+                <label for="profile-password-input">Password</label>
+                <input type="password" id="profile-password-input" placeholder="for demo only (not real login)">
+            </div>
+            <div class="form-row">
+                <label for="profile-saving-input">Planned monthly saving (₹)</label>
+                <input type="number" id="profile-saving-input" min="0" step="0.01" placeholder="e.g. 5000">
+            </div>
+            <button type="submit" class="btn">Save details</button>
+        </form>
+        <p class="small muted" id="profile-save-message"></p>
+    </section>
+
+    <!-- ADD TRANSACTION FORM -->
+    <section class="card form-card">
+        <h2>Add transaction</h2>
+
+        <p id="form-error" class="error-message"></p>
+
+        <form id="transaction-form">
+            <div class="form-row">
+                <label for="date">Date</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-row">
+                <label for="type">Type</label>
+                <select id="type" required>
+                    <option value="">-- Select --</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="">Select type first</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label for="description">Description (optional)</label>
+                <input type="text" id="description" placeholder="Short note">
+            </div>
+
+            <div class="form-row">
+                <label for="amount">Amount (₹)</label>
+                <input type="number" id="amount" step="0.01" min="0" required>
+            </div>
+
+            <button type="submit" class="btn">Add</button>
+        </form>
+    </section>
+
+    <!-- TRANSACTION HISTORY -->
+    <section id="history-section" class="card table-card">
+        <h2>Transaction history</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Date</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount (₹)</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody id="transaction-body"></tbody>
+        </table>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="analytics-section" class="card">
+        <h2>Analytics & mutual fund simulation</h2>
+        <canvas id="finance-chart" width="400" height="240"></canvas>
+    </section>
+
+    <footer>
+        <p>Made for Web Programming Practical – HTML, CSS & JavaScript.</p>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+
+<!-- ✅ BACKEND API SCRIPT (PASTE HERE) -->
+<script>
+const API_BASE = "http://localhost:5000";
+
+// Test GET
+fetch(API_BASE + "/api")
+    .then(res => res.json())
+    .then(d => console.log("API OK:", d))
+    .catch(err => console.error("API FAILED:", err));
+
+const form = document.getElementById("transaction-form");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const payload = {
+        date: document.getElementById("date").value,
+        type: document.getElementById("type").value,
+        category: document.getElementById("category").value,
+        description: document.getElementById("description").value,
+        amount: document.getElementById("amount").value
+    };
+
+    try {
+        const res = await fetch(API_BASE + "/api/transactions", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+        console.log("Saved to DB:", data);
+
+        alert("Transaction saved!");
+        form.reset();
+    } catch (err) {
+        alert("Error connecting to backend.");
+        console.error(err);
+    }
+});
+</script>
+
+</body>
+</html>
